@@ -68,7 +68,7 @@ export async function submitChallenge(props: SubmitChallengeProps) {
     
     // In a real implementation we would store the path, not the URL.
     // For simplicity of the dashboard, we store the URL.
-    const photoPaths = {
+    const photoUrls = {
         front: frontUrl,
         side: sideUrl,
         back: backUrl,
@@ -79,7 +79,7 @@ export async function submitChallenge(props: SubmitChallengeProps) {
 
     await setDoc(submissionRef, {
       phone: whatsAppNumber,
-      angles: photoPaths,
+      angles: photoUrls,
       client_ts: client_ts,
       server_ts: serverTimestamp(),
       user_agent: userAgent,

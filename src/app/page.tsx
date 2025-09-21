@@ -18,9 +18,13 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Camera, LogIn } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { getAuth, signInAnonymously } from "firebase/auth";
 import { useApp } from "@/hooks/use-app";
-import { app } from "@/lib/firebase";
+
+// Temporary function to generate a pseudo-random UID
+const generateTempUID = () => {
+    return 'user_' + Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+};
+
 
 const FormSchema = z.object({
   phone: z.string().regex(/^\d{10,11}$/, "Insira um WhatsApp válido (somente números com DDD)."),
@@ -42,9 +46,7 @@ export default function Home() {
   async function onSubmit(data: z.infer<typeof FormSchema>) {
     setIsLoading(true);
     try {
-      const auth = getAuth(app);
-      const userCredential = await signInAnonymously(auth);
-      const uid = userCredential.user.uid;
+      const uid = generateTempUID();
       
       setParticipant({ phone: data.phone, uid });
       
@@ -55,15 +57,11 @@ export default function Home() {
 
       router.push("/captura");
     } catch (error: any) {
-      console.error("Anonymous sign-in failed:", error);
-      let description = "Não foi possível iniciar a sessão. Tente novamente.";
-      if (error.code === 'auth/operation-not-allowed' || error.code === 'auth/configuration-not-found') {
-        description = "A autenticação anônima não está ativada. Por favor, ative-a no seu painel do Firebase em (Authentication > Sign-in method).";
-      }
+      console.error("Session creation failed:", error);
       toast({
         variant: "destructive",
-        title: "Erro de Autenticação",
-        description: description,
+        title: "Erro",
+        description: "Não foi possível iniciar a sessão. Tente novamente.",
       });
     } finally {
       setIsLoading(false);

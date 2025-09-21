@@ -3,10 +3,8 @@
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, LogOut, Camera } from "lucide-react";
-import { getAuth, signOut } from "firebase/auth";
+import { CheckCircle, RefreshCw, Home } from "lucide-react";
 import { useApp } from "@/hooks/use-app";
-import { app } from "@/lib/firebase";
 
 export default function SucessoPage() {
   const router = useRouter();
@@ -17,18 +15,9 @@ export default function SucessoPage() {
     router.push("/captura");
   };
 
-  const handleExit = async () => {
-    try {
-      const auth = getAuth(app);
-      await signOut(auth);
-      setParticipant(null); // Clear participant data from context/localStorage
-      router.push("/");
-    } catch (error) {
-      console.error("Sign out failed:", error);
-      // Even if sign-out fails, clear local state and redirect
-      setParticipant(null);
-      router.push("/");
-    }
+  const handleStartOver = () => {
+    setParticipant(null); // Clear participant data from context/localStorage
+    router.push("/");
   };
 
   return (
@@ -44,12 +33,12 @@ export default function SucessoPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Button onClick={handleCaptureAgain} className="w-full" variant="secondary">
-              <Camera className="mr-2 h-4 w-4" />
+              <RefreshCw className="mr-2 h-4 w-4" />
               Capturar novamente
             </Button>
-            <Button onClick={handleExit} className="w-full">
-              <LogOut className="mr-2 h-4 w-4" />
-              Sair
+            <Button onClick={handleStartOver} className="w-full">
+              <Home className="mr-2 h-4 w-4" />
+              Início
             </Button>
           </CardContent>
         </Card>
