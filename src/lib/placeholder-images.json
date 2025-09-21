@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "admin-dashboard-hero",
+      "description": "A modern, clean office space representing an admin dashboard environment.",
+      "imageUrl": "https://picsum.photos/seed/admindash/1200/800",
+      "imageHint": "modern office"
+    }
+  ]
 }
