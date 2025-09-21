@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Shield, LogIn } from 'lucide-react';
-import Image from 'next/image';
 
 const GoogleIcon = () => (
     <svg className="mr-2 h-4 w-4" viewBox="0 0 48 48">
@@ -30,7 +29,7 @@ export default function AdminLoginPage() {
         description: 'Sua conta não tem permissão para acessar esta área.',
       });
       // Clean up URL
-      router.replace('/admin');
+      router.replace('/admin', { scroll: false });
     }
   }, [searchParams, toast, router]);
 
@@ -45,10 +44,16 @@ export default function AdminLoginPage() {
       await signInWithGoogle();
       toast({ title: 'Login bem-sucedido!', description: 'Redirecionando para o painel...' });
     } catch (error: any) {
+      let description = 'Não foi possível autenticar. Tente novamente mais tarde.';
+      if (error.message === 'Acesso não autorizado.') {
+        description = 'Você não tem permissão para acessar esta área. Use a conta de administrador.';
+      } else if (error.code?.includes('popup-closed')) {
+        description = 'O pop-up de login foi fechado. Por favor, tente novamente.';
+      }
       toast({
         variant: 'destructive',
         title: 'Falha no Login',
-        description: error.message || 'Não foi possível autenticar. Verifique se você está usando a conta correta.',
+        description: description,
       });
     }
   };

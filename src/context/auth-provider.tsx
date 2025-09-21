@@ -14,7 +14,7 @@ interface AuthContextType {
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const adminEmail = "bypam@admin.com";
+const adminEmail = "pam@admin.com";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -42,6 +42,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
     } catch (error) {
       console.error("Google sign-in error:", error);
+      if ((error as any).code === 'auth/popup-closed-by-user') {
+        throw new Error("O pop-up de login foi fechado antes da conclusão.");
+      }
       throw error;
     }
   };
@@ -61,10 +64,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!user) {
         router.replace('/admin');
       } else if (user.email !== adminEmail) {
-        router.replace('/admin?error=unauthorized');
+        // Log out the unauthorized user and redirect
+        signOut(auth).then(() => {
+          router.replace('/admin?error=unauthorized');
+        });
       }
     }
-  }, [user, loading, pathname, router]);
+  }, [user, loading, pathname, router, auth]);
 
   return (
     <AuthContext.Provider value={{ user, loading, signInWithGoogle, logout }}>
