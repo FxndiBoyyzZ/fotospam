@@ -43,7 +43,7 @@ export async function submitChallenge(props: SubmitChallengeProps) {
   const date = new Date(timestamp);
   const [year, month, day] = [date.getFullYear(), date.getMonth() + 1, date.getDate()];
 
-  const uploadPhoto = async (dataUri: string, angle: 'frente' | 'lado' | 'costas') => {
+  const uploadPhoto = async (dataUri: string, angle: 'front' | 'side' | 'back') => {
     const filePath = `submissions/${year}/${month}/${day}/${uid}/${timestamp}-${angle}.png`;
     const storageRef = ref(storage, filePath);
     
@@ -61,17 +61,17 @@ export async function submitChallenge(props: SubmitChallengeProps) {
 
   try {
     const [frontUrl, sideUrl, backUrl] = await Promise.all([
-      uploadPhoto(frontPhotoDataUri, 'frente'),
-      uploadPhoto(sidePhotoDataUri, 'lado'),
-      uploadPhoto(backPhotoDataUri, 'costas'),
+      uploadPhoto(frontPhotoDataUri, 'front'),
+      uploadPhoto(sidePhotoDataUri, 'side'),
+      uploadPhoto(backPhotoDataUri, 'back'),
     ]);
     
     // In a real implementation we would store the path, not the URL.
     // For simplicity of the dashboard, we store the URL.
     const photoPaths = {
-        frente: frontUrl,
-        lado: sideUrl,
-        costas: backUrl,
+        front: frontUrl,
+        side: sideUrl,
+        back: backUrl,
     }
 
     // 3. Create document in Firestore

@@ -13,7 +13,7 @@ const firebaseConfig = {
   storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "studio-1729928875-91243.appspot.com",
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "9407258553",
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "1:9407258553:web:0a5a4023b3170093682068",
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || ""
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-Z1B300R5V3"
 };
 
 
@@ -25,7 +25,7 @@ const storage = getStorage(app);
 
 // Initialize Analytics if running in the browser
 let analytics;
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && firebaseConfig.measurementId) {
   analytics = getAnalytics(app);
 }
 

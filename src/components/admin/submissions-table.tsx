@@ -26,9 +26,9 @@ interface Submission {
   client_ts: string;
   status: string;
   angles: {
-    frente: string;
-    lado: string;
-    costas: string;
+    front: string;
+    side: string;
+    back: string;
   };
   uid: string;
 }
@@ -128,7 +128,7 @@ const SubmissionsTable = () => {
                                         <div className="p-4 bg-muted/50 rounded-md">
                                             <h4 className="font-semibold mb-4">Fotos Enviadas</h4>
                                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                                {(['frente', 'lado', 'costas'] as const).map(angle => (
+                                                {(['front', 'side', 'back'] as const).map(angle => (
                                                     <div key={angle} className="space-y-2">
                                                         <p className="font-semibold capitalize text-sm">{angle}</p>
                                                         <div className="relative aspect-[3/4] rounded-md overflow-hidden border">
