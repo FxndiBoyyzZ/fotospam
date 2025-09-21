@@ -6,13 +6,12 @@ import { getAnalytics, isSupported } from "firebase/analytics";
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+  projectId: "studio-1729928875-91243",
+  appId: "1:9407258553:web:0a5a4023b3170093682068",
+  apiKey: "AIzaSyB6DOgyNOfkZrp9_lgO4P4pjyW_Ut56Awk",
+  authDomain: "studio-1729928875-91243.firebaseapp.com",
+  storageBucket: "studio-1729928875-91243.appspot.com",
+  messagingSenderId: "9407258553"
 };
 
 
