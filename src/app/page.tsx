@@ -54,12 +54,16 @@ export default function Home() {
       });
 
       router.push("/captura");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Anonymous sign-in failed:", error);
+      let description = "Não foi possível iniciar a sessão. Tente novamente.";
+      if (error.code === 'auth/operation-not-allowed' || error.code === 'auth/configuration-not-found') {
+        description = "A autenticação anônima não está ativada. Por favor, ative-a no seu painel do Firebase em (Authentication > Sign-in method).";
+      }
       toast({
         variant: "destructive",
         title: "Erro de Autenticação",
-        description: "Não foi possível iniciar a sessão. Tente novamente.",
+        description: description,
       });
     } finally {
       setIsLoading(false);

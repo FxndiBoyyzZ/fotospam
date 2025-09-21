@@ -21,7 +21,7 @@ const steps: CaptureStep[] = ["front", "side", "back"];
 const stepLabels: Record<CaptureStep, string> = {
   front: "Frente",
   side: "Lado",
-  costas: "Costas",
+  back: "Costas",
 };
 
 export default function CapturePage() {
